@@ -16,3 +16,5 @@ vectorstore/
 riskact-ai-site.zip
 # Photo de Lina : à publier seulement avec l'accord de Simli
 src/complia/web/static/lina.jpg
+# Comptes des visiteurs (données personnelles)
+comptes/

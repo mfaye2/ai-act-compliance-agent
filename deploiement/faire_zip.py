@@ -22,8 +22,9 @@ else:
 
 with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("index.html", page)
-    for f in sorted(PAGES.iterdir()):
-        if f.name != "index.html" and (photo or f.name != "lina.jpg"):
-            z.write(f, f.name)
+    for f in sorted(PAGES.rglob("*")):
+        nom = f.relative_to(PAGES).as_posix()
+        if f.is_file() and nom != "index.html" and (photo or nom != "lina.jpg"):
+            z.write(f, nom)
 
 print(f"Zip prêt, Lina en {'photo' if photo else 'dessin'} à l'ouverture : {ZIP}")

@@ -12,14 +12,21 @@ services:
       FORWARDED_ALLOW_IPS: "*"
     volumes:
       - index:/app/index
+      - comptes:/app/comptes
     networks:
       - accessim
     mem_limit: 900m   # protège n8n et Accessim si RiskAct AI prend trop de mémoire
+    logging:   # les journaux contiennent des adresses IP : les plus anciens sont effacés
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
     restart: unless-stopped
 
-# L'index des textes officiels reste ici, même après une mise à jour.
+# L'index des textes officiels et les comptes des visiteurs restent ici, même après une mise à jour.
 volumes:
   index:
+  comptes:
 
 # Réseau d'Accessim : sa porte d'entrée HTTPS envoie riskact-api.accessimai.com vers riskact:8000.
 networks:

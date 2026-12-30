@@ -1,6 +1,7 @@
 import { enLigne, markdown } from "./rendu.js";
 import { lina } from "./lina.js";
 import { SERVEUR } from "./adresse.js";
+import { compte } from "./compte.js";
 
 const $ = (id) => document.getElementById(id);
 const CLE = "complia.conversations";
@@ -17,15 +18,24 @@ const AGENTS = {
 };
 const NIVEAUX = [["minimal", "Minimal"], ["risque limité", "Limité"], ["haut risque", "Haut risque"], ["interdit", "Interdit"]];
 
-let conversations = charger();
+let conversations = charger(); // celles de ce navigateur, ou celles du compte
 let courante = null;   // conversation affichée
 let requete = null;    // { controleur, message } pendant une réponse
 let messageSources = null;
 
 function charger() {
-  try { return JSON.parse(localStorage.getItem(CLE)) ?? []; } catch { return []; }
+  try { return preparer(JSON.parse(localStorage.getItem(CLE)) ?? []); } catch { return []; }
 }
-function sauver() {
+function preparer(liste) {
+  for (const c of liste) {
+    c.id ??= crypto.randomUUID();
+    // Une réponse coupée par une fermeture de page ne doit pas rester « en cours ».
+    for (const m of c.messages) if (m.statut === "en_cours") m.statut = "arrete";
+  }
+  return liste;
+}
+function sauver(conv = courante) {
+  if (compte.actif) { if (conversations.includes(conv)) compte.enregistrer(conv); return; }
   while (true) {
     try { localStorage.setItem(CLE, JSON.stringify(conversations)); return; }
     catch { if (conversations.length < 2) return; conversations.pop(); } // stockage plein : on retire la plus ancienne
@@ -61,7 +71,8 @@ function supprimer(c) {
   if (!confirm(`Supprimer la conversation « ${c.titre} » ?`)) return;
   if (c === courante) ouvrir(null);
   conversations = conversations.filter((x) => x !== c);
-  sauver(); afficherMenu();
+  if (compte.actif) compte.supprimer(c); else sauver();
+  afficherMenu();
 }
 function basculerMenu(ouvert) {
   document.body.classList.toggle("menu-ouvert", ouvert);
@@ -84,7 +95,7 @@ const texteComplet = (m) => [m.texte, blocsEnTexte(m.blocs)].filter(Boolean).joi
 async function envoyer(message, { action = null, titre } = {}) {
   if (requete || !message.trim()) return;
   if (!courante) {
-    courante = { titre: (titre ?? message).slice(0, 80), messages: [] };
+    courante = { id: crypto.randomUUID(), titre: (titre ?? message).slice(0, 80), messages: [] };
     conversations.unshift(courante);
     $("accueil").hidden = true;
   }
@@ -120,7 +131,7 @@ async function envoyer(message, { action = null, titre } = {}) {
   }
   requete = null;
   m.etapes = m.etapes.filter((e) => e.statut === "fait");
-  majArticle(m); majBouton(); sauver(); descendre();
+  majArticle(m); majBouton(); sauver(conv); descendre();
   annoncer({ fini: "Réponse terminée", arrete: "Réponse arrêtée" }[m.statut] ?? m.erreur);
   lina.finQuestion(m.statut);
 }
@@ -410,6 +421,19 @@ lina.brancher({
   annoncer,
 });
 
-// Une réponse coupée par une fermeture de page ne doit pas rester « en cours ».
-for (const c of conversations) for (const m of c.messages) if (m.statut === "en_cours") m.statut = "arrete";
+if (conversations.length) sauver(); // garde les numéros donnés aux anciennes conversations
 afficherMenu();
+compte.demarrer({
+  locales: charger,
+  viderLocales: () => localStorage.removeItem(CLE),
+  // `fermer` : à la déconnexion, la conversation du compte ne reste pas à l'écran.
+  afficher(liste, fermer = false) {
+    conversations = preparer(liste);
+    // Une conversation de ce navigateur ne passe jamais dans le compte sans accord. Une nouvelle, commencée
+    // pendant le chargement, y va.
+    if (fermer || !courante || charger().some((c) => c.id === courante.id)) return ouvrir(null);
+    conversations.unshift(courante);
+    if (!requete) sauver();
+    afficherMenu();
+  },
+});

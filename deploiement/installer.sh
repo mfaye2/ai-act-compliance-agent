@@ -31,6 +31,17 @@ else
   echo "Déjà enregistrées. Pour les changer : sudo rm .env, puis relancez."
 fi
 
+if ! grep -q '^GOOGLE_CLIENT_ID=' .env; then
+  echo "Connexion avec Google (Entrée pour la régler plus tard)."
+  read -rp "Identifiant client Google : " google_id
+  google_id="$(printf '%s' "$google_id" | tr -d '[:space:]')"
+  if [ -n "$google_id" ]; then
+    read -rsp "Code secret du client Google (rien ne s'affiche) : " google_secret; echo
+    google_secret="$(printf '%s' "$google_secret" | tr -d '[:space:]')"
+    printf 'GOOGLE_CLIENT_ID=%s\nGOOGLE_CLIENT_SECRET=%s\n' "$google_id" "$google_secret" >> .env
+  fi
+fi
+
 echo "2/3  Préparation (quelques minutes la première fois)"
 docker compose build
 # Les textes officiels sont indexés une seule fois. Pour recommencer : sudo docker volume rm riskact_index

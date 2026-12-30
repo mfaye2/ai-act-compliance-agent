@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from complia import config
 from complia.config import TEXTES
-from complia.web import avatar
+from complia.web import avatar, comptes
 from complia.web.acces import SITES, Limite, depuis_le_site, visiteur
 from complia.web.conversation import repondre
 
@@ -84,12 +84,15 @@ async def entetes(request, call_next):
     if not request.url.path.startswith("/textes/"):
         # Le reste de la protection est dans index.html : Amplify ne permet pas d'ajouter d'en-têtes.
         reponse.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
-        reponse.headers["Cache-Control"] = "no-cache"
+        reponse.headers["Cache-Control"] = "no-store" if request.url.path.startswith(comptes.CHEMIN) else "no-cache"
     return reponse
 
 
 app.include_router(avatar.routes)
+comptes.preparer_base()
+app.include_router(comptes.routes)
 if STATIC.is_dir():  # absent sur Lightsail : les pages sont sur Amplify
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")
 # Ajouté en dernier, pour autoriser aussi la lecture des erreurs par les pages.
-app.add_middleware(CORSMiddleware, allow_origins=SITES, allow_methods=["POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=SITES, allow_credentials=True,
+                   allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
