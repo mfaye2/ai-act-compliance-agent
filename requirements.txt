@@ -16,6 +16,12 @@ langchain-mcp-adapters
 
 # Interface
 gradio
+fastapi
+uvicorn
+
+# Lina : voix et vidéo
+httpx
+numpy
 
 # Utilitaires
 python-dotenv

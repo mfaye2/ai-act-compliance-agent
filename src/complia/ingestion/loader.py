@@ -1,13 +1,16 @@
 """Chargement des PDF."""
+from collections.abc import Iterable
 from pathlib import Path
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.documents import Document
 
 
-def load_pdfs(raw_dir: Path) -> list[Document]:
+def load_pdfs(raw_dir: Path, noms: Iterable[str]) -> list[Document]:
+    """Charge uniquement les PDF nommés : les autres fichiers du dossier ne sont jamais ouverts."""
     docs: list[Document] = []
-    for pdf in sorted(raw_dir.glob("*.pdf")):
+    for nom in sorted(noms):
+        pdf = raw_dir / nom
         pages = PyPDFLoader(str(pdf)).load()
         for page in pages:
             page.metadata["source"] = pdf.name

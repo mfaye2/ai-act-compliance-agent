@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="126 18 150 150"><rect x="126" y="18" width="150" height="150" fill="#cbd9ff"/><g><path d="M88 236C90 196 128 184 174 172c8 16 44 16 52 0 46 12 84 24 86 64z" fill="#0a0f1e"/><path d="M174 172l26 46 26-46c-8 16-44 16-52 0z" fill="#fff"/><path d="M174 172l-13 7 6 24 33 33 0-18zM226 172l13 7-6 24-33 33 0-18z" fill="#26304d"/></g>
+      <g>
+        <path d="M137 112C131 52 164 24 201 24s70 28 63 88c4 30-1 52-12 66-16 6-88 6-104 0-11-14-15-36-11-66z" fill="#1f1512"/>
+        <path d="M182 136v34c0 14 36 14 36 0v-34z" fill="#8a5637"/><path d="M182 150c10 9 26 9 36 0v-8h-36z" fill="#70432a"/>
+        <circle cx="157" cy="100" r="7.500" fill="#96603f"/><circle cx="243" cy="100" r="7.500" fill="#96603f"/><circle cx="156" cy="112" r="3.400" fill="#5b86ff"/><circle cx="244" cy="112" r="3.400" fill="#5b86ff"/>
+        <path d="M157 92c0-34 18-48 43-48s43 14 43 48c0 32-20 61-43 61s-43-29-43-61z" fill="#a56a46"/>
+        <circle cx="173" cy="114" r="8" fill="#b9694d" opacity=".45"/><circle cx="227" cy="114" r="8" fill="#b9694d" opacity=".45"/>
+        <g fill="none" stroke="#1f1512" stroke-width="3.200" stroke-linecap="round"><path d="M170 82q10-7 20-2"/><path d="M210 80q10-5 20 2"/></g>
+        <g><ellipse cx="181" cy="95" rx="8.500" ry="6.200" fill="#fff"/><ellipse cx="219" cy="95" rx="8.500" ry="6.200" fill="#fff"/>
+          <g><circle cx="181" cy="95" r="4.700" fill="#2b1710"/><circle cx="219" cy="95" r="4.700" fill="#2b1710"/><circle cx="182.600" cy="93.300" r="1.500" fill="#fff"/><circle cx="220.600" cy="93.300" r="1.500" fill="#fff"/></g>
+          <path d="M171.500 93.500q9.500-9 19 0M209.500 93.500q9.500-9 19 0" fill="none" stroke="#1f1512" stroke-width="2.400" stroke-linecap="round"/></g>
+        <path d="M200 99q-5 11 1 13.500" fill="none" stroke="#80502f" stroke-width="2.200" stroke-linecap="round"/>
+        <path d="M188 125.600Q196 124 200 125.500Q204 124 212 125.600Q200 136 188 125.600Z" fill="#a23d44"/><path d="M190 126Q200 129.600 210 126Q200 130.600 190 126Z" fill="#3b0f17"/>
+        <path d="M154 104c-7-44 14-70 50-70 34 0 50 26 43 70-3-22-12-36-28-44-18 14-42 18-58 20-4 8-6 15-7 24z" fill="#2a1c17"/>
+      </g></svg>

@@ -3,12 +3,13 @@ from typing import Literal
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
+from complia import config
 from complia.agents.state import ComplianceState
 from complia.rag.answer import answer_question, format_context
 from complia.rag.reranker import rerank
 from complia.rag.retriever import multilingual_search
 
-llm = ChatOpenAI(model="gpt-5-mini")
+llm = ChatOpenAI(model=config.OPENAI_MODEL)
 
 
 # ---------- 1. Aiguilleur ----------

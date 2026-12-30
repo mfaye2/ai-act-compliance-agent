@@ -125,7 +125,7 @@ ComplIA expose ses capacités via le **Model Context Protocol**. N'importe quel 
 
 ## Stack
 
-- **LLM & embeddings :** OpenAI `gpt-5-mini`, `text-embedding-3-small`
+- **LLM & embeddings :** OpenAI `gpt-6.1-terra`, `text-embedding-3-small`
 - **RAG :** LangChain, Chroma
 - **Multi-agents :** LangGraph
 - **Interopérabilité :** MCP (SDK Python officiel, FastMCP)

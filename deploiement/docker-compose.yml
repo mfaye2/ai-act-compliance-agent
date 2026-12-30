@@ -1,0 +1,28 @@
+# Serveur RiskAct AI, à côté de l'assistant Accessim et de n8n sur la même machine.
+name: riskact
+
+services:
+  riskact:
+    build:
+      context: ..
+      dockerfile: deploiement/Dockerfile
+    env_file: .env
+    environment:
+      # Le serveur n'est joignable que par la porte d'entrée (Caddy), qui donne l'adresse du visiteur.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - index:/app/index
+    networks:
+      - accessim
+    mem_limit: 900m   # protège n8n et Accessim si RiskAct AI prend trop de mémoire
+    restart: unless-stopped
+
+# L'index des textes officiels reste ici, même après une mise à jour.
+volumes:
+  index:
+
+# Réseau d'Accessim : sa porte d'entrée HTTPS envoie riskact-api.accessimai.com vers riskact:8000.
+networks:
+  accessim:
+    name: accessim_default
+    external: true

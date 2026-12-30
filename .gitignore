@@ -5,6 +5,14 @@ __pycache__/
 .ipynb_checkpoints/
 .gradio/
 .DS_Store
-data/raw/
+data/raw/*
+# Seuls les 4 textes officiels sont publiés : Lightsail en a besoin
+!data/raw/ai_act_consolidated_en.pdf
+!data/raw/rgpd_en.pdf
+!data/raw/cnil_recommandations_ia_2024.pdf
+!data/raw/cnil_ia_liste_de_verification_2025.pdf
 data/processed/
 vectorstore/
+riskact-ai-site.zip
+# Photo de Lina : à publier seulement avec l'accord de Simli
+src/complia/web/static/lina.jpg

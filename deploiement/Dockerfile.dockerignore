@@ -1,0 +1,11 @@
+*
+!deploiement/requirements.txt
+!src
+!scripts/ingest.py
+!data/raw/ai_act_consolidated_en.pdf
+!data/raw/rgpd_en.pdf
+!data/raw/cnil_recommandations_ia_2024.pdf
+!data/raw/cnil_ia_liste_de_verification_2025.pdf
+src/complia/web/static
+**/__pycache__
+**/*.egg-info

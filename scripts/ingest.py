@@ -9,8 +9,9 @@ from complia.ingestion.loader import load_pdfs
 from complia.ingestion.splitter import split_documents
 
 print("1) Chargement des PDF")
-docs = load_pdfs(config.RAW_DIR)
-assert docs, f"❌ Aucun PDF trouvé dans {config.RAW_DIR}"
+manquants = [nom for nom in config.TEXTES if not (config.RAW_DIR / nom).is_file()]
+assert not manquants, f"❌ PDF absents de {config.RAW_DIR} : {', '.join(manquants)}"
+docs = load_pdfs(config.RAW_DIR, config.TEXTES)  # jamais les autres fichiers du dossier
 
 print("\n2) Découpage en chunks")
 chunks = split_documents(docs)

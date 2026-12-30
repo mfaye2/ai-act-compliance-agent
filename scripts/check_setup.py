@@ -8,7 +8,7 @@ load_dotenv()
 assert os.getenv("OPENAI_API_KEY"), "❌ OPENAI_API_KEY manquante dans .env"
 
 # 1) Test du LLM
-llm = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-5-mini"))
+llm = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-6.1-terra"))
 reponse = llm.invoke("Réponds uniquement par : OK")
 print("✅ LLM :", reponse.content)
 
