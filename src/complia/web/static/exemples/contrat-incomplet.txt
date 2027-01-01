@@ -8,7 +8,7 @@ Verdier Logistique Démo SARL, 4 avenue du Modèle, 69000 Lyon, ci-après « l'e
 
 Article 1. Salarié porté
 La prestation est réalisée par Camille Exemple, salariée portée de l'entreprise de portage.
-Camille Exemple est cheffe de projet informatique, diplômée d'un master en systèmes d'information, certifiée en gestion de projet, avec une expertise en logiciels de gestion d'entrepôt.
+Camille Exemple est cheffe de projet informatique : elle a des compétences en planification, en suivi de budget et en animation d'équipe, un master en systèmes d'information, une certification en gestion de projet et une expertise en logiciels de gestion d'entrepôt.
 
 Article 2. Objet
 La prestation porte sur le remplacement du logiciel de gestion d'entrepôt : cadrage, suivi du prestataire, tests et formation des équipes. Elle est réalisée trois jours par semaine sur le site de Lyon et deux jours à distance, avec le matériel fourni par l'entreprise cliente.
