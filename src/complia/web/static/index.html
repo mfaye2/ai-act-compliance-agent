@@ -5,8 +5,8 @@
   <!-- Adresses que la page peut joindre : le serveur, puis Simli pour la vidéo. Simli choisit le serveur LiveKit selon la région. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; connect-src 'self' https://riskact-api.accessimai.com wss://api.simli.ai https://api.simli.ai wss://*.livekit.cloud https://*.livekit.cloud">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RiskAct AI, conseil en conformité de l'IA</title>
-  <meta name="description" content="Un chat pour évaluer vos systèmes d'IA au regard de l'AI Act et du RGPD, avec les textes cités.">
+  <title>RiskAct AI, contrôle de contrats et conformité de l'IA</title>
+  <meta name="description" content="Contrôlez un contrat de portage salarial ou évaluez un système d'IA, avec les textes de loi cités.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,6 +15,7 @@
   <nav id="menu" aria-label="Conversations">
     <div class="marque"><img src="favicon.svg" alt="" width="26" height="28"><span>RiskAct AI</span></div>
     <button id="nouvelle" type="button">Nouvelle conversation</button>
+    <button id="controler" type="button">Contrôler un contrat</button>
     <ul id="conversations"></ul>
     <p class="menu-note" id="note" role="status">Les conversations restent dans ce navigateur.</p>
     <div id="compte" hidden>
@@ -85,13 +86,16 @@
       </div>
     </div></section>
 
+    <!-- Contrôle de contrat : rempli par contrat.js -->
+    <section id="controle" aria-label="Contrôle de contrat" hidden></section>
+
     <div id="defilement">
       <section id="accueil">
         <div class="haut">
           <div>
-            <h1>Votre système d'IA est-il conforme&nbsp;?</h1>
-            <p>Décrivez-le, ou posez une question sur l'AI Act, le RGPD ou les recommandations de la CNIL. Chaque réponse tirée des textes cite l'extrait et la page.</p>
-            <button id="questionnaire" class="principal" type="button">Remplir le questionnaire</button>
+            <h1>Vos contrats et vos IA sont-ils conformes&nbsp;?</h1>
+            <p>Contrôlez un contrat de portage salarial, évaluez un système d'IA, ou posez une question. Les réponses tirées des textes citent l'article ou la page.</p>
+            <div class="choix"><button id="controler-accueil" class="principal" type="button">Contrôler un contrat</button><button id="questionnaire" class="clair" type="button">Évaluer un système d'IA</button></div>
           </div>
           <div class="carte">
             <div class="photo-lina"><img class="si-photo" src="lina.jpg" alt="" loading="lazy"><img class="si-dessin" src="lina.svg" alt="" loading="lazy"><p class="mention si-photo">Image créée par IA</p></div>
@@ -101,10 +105,10 @@
         </div>
         <h2>Ou partez d'un exemple</h2>
         <ul id="exemples">
+          <li><button type="button">Fais-moi une liste à cocher des mentions obligatoires du contrat commercial de portage salarial.</button></li>
           <li><button type="button">Un logiciel qui trie automatiquement les CV des candidats pour une entreprise de recrutement.</button></li>
-          <li><button type="button">Fais-moi un tableau des obligations de transparence pour un chatbot.</button></li>
+          <li><button type="button">Quel est le salaire minimum d'un salarié porté ?</button></li>
           <li><button type="button">Quand faut-il faire une analyse d'impact (AIPD) ?</button></li>
-          <li><button type="button">Donne-moi un formulaire pour préparer une analyse d'impact.</button></li>
         </ul>
       </section>
       <div id="fil"></div>

@@ -4,7 +4,7 @@ from collections.abc import Iterator
 
 from complia.agents.graph import build_graph
 from complia.agents.nodes import verificateur
-from complia.config import TEXTES
+from complia.config import ARTICLES, TEXTES
 from complia.rag.retriever import get_store
 from complia.web import oral
 from complia.web.agents import mettre_en_forme, pilote, repondre_general
@@ -24,8 +24,11 @@ def _sources(docs) -> list[dict]:
         {
             "n": i,
             "fichier": d.metadata["source"] if d.metadata["source"] in TEXTES else None,
-            "titre": TEXTES.get(d.metadata["source"], d.metadata["source"]),
-            "page": d.metadata["page_number"],
+            "titre": {**TEXTES, **ARTICLES}.get(d.metadata["source"], d.metadata["source"]),
+            "page": d.metadata.get("page_number"),
+            "article": d.metadata.get("article"),
+            "version": d.metadata.get("version"),
+            "lien": d.metadata.get("url"),
             "extrait": d.page_content,
         }
         for i, d in enumerate(docs, 1)

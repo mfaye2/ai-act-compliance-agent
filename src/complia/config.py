@@ -19,6 +19,13 @@ TEXTES = {
     "cnil_ia_liste_de_verification_2025.pdf": "CNIL, liste de vérification IA (2025)",
 }
 
+# Textes rangés article par article (un fichier JSON chacun), avec la date de version et l'adresse officielle.
+ARTICLES_DIR = ROOT / "data" / "textes"
+ARTICLES = {
+    "code_du_travail_portage.json": "Code du travail, portage salarial",
+    "convention_portage.json": "Convention collective du portage salarial (IDCC 3219)",
+}
+
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6.1-terra")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
 

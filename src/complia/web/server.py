@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from complia import config
 from complia.config import TEXTES
-from complia.web import avatar, comptes
+from complia.web import avatar, comptes, contrat
 from complia.web.acces import SITES, Limite, depuis_le_site, visiteur
 from complia.web.conversation import repondre
 
@@ -89,6 +89,7 @@ async def entetes(request, call_next):
 
 
 app.include_router(avatar.routes)
+app.include_router(contrat.routes)
 comptes.preparer_base()
 app.include_router(comptes.routes)
 if STATIC.is_dir():  # absent sur Lightsail : les pages sont sur Amplify

@@ -1,0 +1,29 @@
+CONTRAT COMMERCIAL DE PRESTATION DE PORTAGE SALARIAL
+(Document fictif, créé pour un test)
+
+Entre :
+Portalys Démo SAS, entreprise de portage salarial, 12 rue des Essais, 75000 Paris, ci-après « l'entreprise de portage »,
+et
+Verdier Logistique Démo SARL, 4 avenue du Modèle, 69000 Lyon, ci-après « l'entreprise cliente ».
+
+Article 1. Salarié porté
+La prestation est réalisée par Camille Exemple, salariée portée de l'entreprise de portage.
+Camille Exemple est cheffe de projet informatique, diplômée d'un master en systèmes d'information, certifiée en gestion de projet, avec une expertise en logiciels de gestion d'entrepôt.
+
+Article 2. Objet
+La prestation porte sur le remplacement du logiciel de gestion d'entrepôt : cadrage, suivi du prestataire, tests et formation des équipes. Elle est réalisée trois jours par semaine sur le site de Lyon et deux jours à distance, avec le matériel fourni par l'entreprise cliente.
+
+Article 3. Durée
+La prestation débute le 4 janvier 2027 et prend fin le 30 juin 2027.
+
+Article 4. Prix
+Le prix convenu entre la salariée portée et l'entreprise cliente est de 520 euros hors taxes par jour travaillé. Les factures sont payables à trente jours.
+
+Article 5. Garanties
+L'entreprise de portage dispose d'une garantie financière conforme à la réglementation.
+Une assurance de responsabilité civile professionnelle est souscrite auprès de Mutuelle Fictive Assurances.
+
+Article 6. Confidentialité
+Chaque partie garde confidentielles les informations reçues pendant la prestation.
+
+Fait à Paris, le 11 janvier 2027, en deux exemplaires.

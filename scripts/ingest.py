@@ -5,7 +5,7 @@ from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 
 from complia import config
-from complia.ingestion.loader import load_pdfs
+from complia.ingestion.loader import load_articles, load_pdfs
 from complia.ingestion.splitter import split_documents
 
 print("1) Chargement des PDF")
@@ -15,6 +15,7 @@ docs = load_pdfs(config.RAW_DIR, config.TEXTES)  # jamais les autres fichiers du
 
 print("\n2) Découpage en chunks")
 chunks = split_documents(docs)
+chunks += load_articles(config.ARTICLES_DIR, config.ARTICLES)  # déjà découpés : un article = un morceau
 print(f"  ✂️  {len(chunks)} chunks")
 print("\n  Exemple de chunk :")
 print(f"  source={chunks[100].metadata['source']} page={chunks[100].metadata['page_number']}")

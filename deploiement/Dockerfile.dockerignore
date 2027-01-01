@@ -2,6 +2,7 @@
 !deploiement/requirements.txt
 !src
 !scripts/ingest.py
+!data/textes
 !data/raw/ai_act_consolidated_en.pdf
 !data/raw/rgpd_en.pdf
 !data/raw/cnil_recommandations_ia_2024.pdf

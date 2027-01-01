@@ -23,7 +23,8 @@ class Pilotage(BaseModel):
 
 
 CONSIGNE_PILOTE = """Tu diriges un chat de conseil en conformité de l'IA. Choisis la route :
-- "textes" : question sur l'AI Act, le RGPD ou les recommandations de la CNIL, ou description \
+- "textes" : question sur l'AI Act, le RGPD, les recommandations de la CNIL ou le portage salarial \
+(contrat, durée, rémunération, compte d'activité, garantie financière, sanctions), ou description \
 d'un système d'IA à évaluer. C'est la route par défaut.
 - "reprise" : l'utilisateur veut seulement présenter autrement la réponse précédente \
 (en tableau, en formulaire, plus court, avec une colonne en plus), sans information nouvelle.
@@ -42,8 +43,8 @@ Tu réponds ici sans extrait de texte officiel : reste prudent, n'invente ni num
 citation, et dis ce qu'il faut vérifier. Réponds en français, clairement et brièvement, en Markdown.
 Si la demande est sans rapport avec l'IA, les données, la sécurité ou la conformité, dis en une \
 phrase ce que tu peux faire à la place.
-Tu peux analyser un système d'IA décrit par l'utilisateur, répondre sur l'AI Act, le RGPD et les \
-guides de la CNIL, et présenter tes réponses en tableau, en formulaire ou en liste à cocher."""
+Tu peux analyser un système d'IA décrit par l'utilisateur, répondre sur l'AI Act, le RGPD, les \
+guides de la CNIL et les règles du portage salarial dans le Code du travail, et présenter tes réponses en tableau, en formulaire ou en liste à cocher."""
 
 CONSIGNE_BLOCS = """Tu mets en forme une réponse de conformité, en français.
 Produis uniquement ces formats : {formats}. Laisse les autres listes vides.

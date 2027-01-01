@@ -2,6 +2,7 @@ import { enLigne, markdown } from "./rendu.js";
 import { lina } from "./lina.js";
 import { SERVEUR } from "./adresse.js";
 import { compte } from "./compte.js";
+import { controle } from "./contrat.js";
 
 const $ = (id) => document.getElementById(id);
 const CLE = "complia.conversations";
@@ -59,6 +60,7 @@ function afficherMenu() {
 }
 function ouvrir(c) {
   arreter();
+  controle.fermer();
   courante = c;
   fermerSources(); basculerMenu(false);
   $("fil").replaceChildren(...(c?.messages ?? []).map(creerArticle));
@@ -364,7 +366,8 @@ function ouvrirSources(m, n = null) {
   $("liste-sources").replaceChildren(...m.sources.map((s) => el("li", { id: `source-${s.n}`, className: s.n === n ? "visee" : "" },
     el("h3", {}, el("span", { className: "numero", textContent: s.n }), s.titre),
     el("blockquote", { textContent: recoller(s.extrait) }),
-    s.fichier ? el("a", { href: `${SERVEUR}textes/${encodeURIComponent(s.fichier)}#page=${s.page}`, target: "_blank", rel: "noopener", textContent: `Ouvrir le PDF, page ${s.page}` }) : el("p", { textContent: `Page ${s.page}` }))));
+    s.lien ? el("p", {}, el("a", { href: s.lien, target: "_blank", rel: "noopener", textContent: `Lire ${/^\d|^[LRD]\d/.test(s.article) ? "l'article " : ""}${s.article}` }), ` (${s.version})`)
+      : s.fichier ? el("a", { href: `${SERVEUR}textes/${encodeURIComponent(s.fichier)}#page=${s.page}`, target: "_blank", rel: "noopener", textContent: `Ouvrir le PDF, page ${s.page}` }) : el("p", { textContent: `Page ${s.page}` }))));
   $("sources").hidden = false;
   document.body.classList.add("sources-ouvertes");
   if (n) $(`source-${n}`)?.scrollIntoView({ block: "start" });
@@ -398,6 +401,7 @@ $("message").onkeydown = (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!requete) $("saisie").requestSubmit(); }
 };
 $("nouvelle").onclick = () => ouvrir(null);
+$("controler-accueil").onclick = $("controler").onclick = () => { lina.quitter(); ouvrir(null); controle.ouvrir(); };
 $("ouvrir-menu").onclick = () => basculerMenu(!document.body.classList.contains("menu-ouvert"));
 $("questionnaire").onclick = () => envoyer("Je veux évaluer mon système d'IA.", { action: "questionnaire", titre: "Évaluer mon système d'IA" });
 $("exemples").onclick = (e) => { const b = e.target.closest("button"); if (b) envoyer(b.textContent); };

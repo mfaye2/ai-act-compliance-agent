@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const synthese = window.speechSynthesis;
 const scene = $("scene"), micro = $("micro");
 
-const BONJOUR = "Bonjour, je suis Lina, une assistante IA. Je vous aide à comprendre l'AI Act et le RGPD, mais je ne donne pas d'avis juridique. Quelle est votre question ?";
+const BONJOUR = "Bonjour, je suis Lina, une assistante IA. Je réponds à vos questions sur l'AI Act, le RGPD et le portage salarial, mais je ne donne pas d'avis juridique. Quelle est votre question ?";
 const RETOUR = "Me voilà. Que voulez-vous savoir ?";
 const ECHEC = "La réponse n'a pas pu être terminée. Le détail est à l'écran.";
 const PATIENCE = "Je continue l'analyse des textes. Merci de patienter.";
@@ -209,6 +209,7 @@ function annonce(agent) {
 export const lina = {
   get actif() { return actif; },
   brancher(fonctions) { chat = fonctions; },
+  quitter() { terminer(); montrer("repos"); },
 
   debutQuestion() {
     if (!actif) return;
